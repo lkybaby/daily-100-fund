@@ -1,0 +1,423 @@
+{
+  "version": "2.0",
+  "benchmark_primary": {
+    "code": "460300",
+    "thscode": "460300.OF",
+    "name": "华泰柏瑞沪深300ETF联接A"
+  },
+  "tracks": [
+    {
+      "track_id": "hs300",
+      "track_name": "沪深300",
+      "asset_class": "equity",
+      "index_thscode": "000300.SH",
+      "primary": {
+        "code": "460300",
+        "thscode": "460300.OF",
+        "name": "华泰柏瑞沪深300ETF联接A",
+        "company": "华泰柏瑞基金",
+        "min_buy": 100,
+        "min_add": 100,
+        "risk_level": 3,
+        "has_pe5y": true,
+        "redeem_settle_days": 3,
+        "redeem_tiers": [
+          {"min_days": 0, "max_days": 7, "rate": 0.015},
+          {"min_days": 7, "max_days": 30, "rate": 0.005},
+          {"min_days": 30, "max_days": 180, "rate": 0.0025},
+          {"min_days": 180, "max_days": null, "rate": 0.0}
+        ]
+      },
+      "backups": [
+        {
+          "code": "000051",
+          "thscode": "000051.OF",
+          "name": "华夏沪深300ETF联接A",
+          "company": "华夏基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 3,
+          "has_pe5y": true
+        },
+        {
+          "code": "110020",
+          "thscode": "110020.OF",
+          "name": "易方达沪深300ETF联接A",
+          "company": "易方达基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 3,
+          "has_pe5y": true
+        }
+      ]
+    },
+    {
+      "track_id": "zz500",
+      "track_name": "中证500",
+      "asset_class": "equity",
+      "index_thscode": "000905.SH",
+      "primary": {
+        "code": "001052",
+        "thscode": "001052.OF",
+        "name": "华夏中证500ETF联接A",
+        "company": "华夏基金",
+        "min_buy": 100,
+        "min_add": 100,
+        "risk_level": 3,
+        "has_pe5y": true,
+        "redeem_settle_days": 3,
+        "redeem_tiers": [
+          {"min_days": 0, "max_days": 7, "rate": 0.015},
+          {"min_days": 7, "max_days": 365, "rate": 0.005},
+          {"min_days": 365, "max_days": null, "rate": 0.0}
+        ]
+      },
+      "backups": [
+        {
+          "code": "000962",
+          "thscode": "000962.OF",
+          "name": "天弘中证500ETF联接A",
+          "company": "天弘基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 4,
+          "has_pe5y": true
+        },
+        {
+          "code": "000478",
+          "thscode": "000478.OF",
+          "name": "建信中证500指数增强A",
+          "company": "建信基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 3,
+          "has_pe5y": true
+        }
+      ]
+    },
+    {
+      "track_id": "cyb",
+      "track_name": "创业板指",
+      "asset_class": "equity",
+      "index_thscode": "399006.SZ",
+      "primary": {
+        "code": "110026",
+        "thscode": "110026.OF",
+        "name": "易方达创业板ETF联接A",
+        "company": "易方达基金",
+        "min_buy": 100,
+        "min_add": 100,
+        "risk_level": 4,
+        "has_pe5y": true,
+        "redeem_settle_days": 2,
+        "redeem_tiers": [
+          {"min_days": 0, "max_days": 7, "rate": 0.015},
+          {"min_days": 7, "max_days": 30, "rate": 0.005},
+          {"min_days": 30, "max_days": 180, "rate": 0.001},
+          {"min_days": 180, "max_days": null, "rate": 0.0}
+        ]
+      },
+      "backups": [
+        {
+          "code": "003765",
+          "thscode": "003765.OF",
+          "name": "广发创业板ETF联接A",
+          "company": "广发基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 4,
+          "has_pe5y": true
+        },
+        {
+          "code": "001592",
+          "thscode": "001592.OF",
+          "name": "天弘创业板ETF联接A",
+          "company": "天弘基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 4,
+          "has_pe5y": true
+        }
+      ]
+    },
+    {
+      "track_id": "kc50",
+      "track_name": "科创50",
+      "asset_class": "equity",
+      "index_thscode": "000688.SH",
+      "primary": {
+        "code": "011614",
+        "thscode": "011614.OF",
+        "name": "工银瑞信上证科创板50成份ETF联接A",
+        "company": "工银瑞信基金",
+        "min_buy": 100,
+        "min_add": 100,
+        "risk_level": 4,
+        "has_pe5y": false,
+        "redeem_settle_days": 3,
+        "redeem_tiers": [
+          {"min_days": 0, "max_days": 7, "rate": 0.015},
+          {"min_days": 7, "max_days": 365, "rate": 0.005},
+          {"min_days": 365, "max_days": 730, "rate": 0.0025},
+          {"min_days": 730, "max_days": null, "rate": 0.0}
+        ]
+      },
+      "backups": [
+        {
+          "code": "011612",
+          "thscode": "011612.OF",
+          "name": "华夏科创50ETF联接A",
+          "company": "华夏基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 4,
+          "has_pe5y": false
+        },
+        {
+          "code": "011608",
+          "thscode": "011608.OF",
+          "name": "易方达科创50ETF联接A",
+          "company": "易方达基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 4,
+          "has_pe5y": false
+        }
+      ]
+    },
+    {
+      "track_id": "dividend",
+      "track_name": "中证红利",
+      "asset_class": "equity",
+      "index_thscode": null,
+      "primary": {
+        "code": "012643",
+        "thscode": "012643.OF",
+        "name": "招商中证红利ETF联接A",
+        "company": "招商基金",
+        "min_buy": 100,
+        "min_add": 100,
+        "risk_level": 4,
+        "has_pe5y": true,
+        "redeem_settle_days": 2,
+        "redeem_tiers": [
+          {"min_days": 0, "max_days": 7, "rate": 0.015},
+          {"min_days": 7, "max_days": null, "rate": 0.0}
+        ]
+      },
+      "backups": [
+        {
+          "code": "100032",
+          "thscode": "100032.OF",
+          "name": "富国中证红利指数增强A",
+          "company": "富国基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 4,
+          "has_pe5y": true
+        },
+        {
+          "code": "009051",
+          "thscode": "009051.OF",
+          "name": "易方达中证红利ETF联接A",
+          "company": "易方达基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 3,
+          "has_pe5y": true
+        }
+      ]
+    },
+    {
+      "track_id": "sp500",
+      "track_name": "标普500",
+      "asset_class": "equity",
+      "index_thscode": null,
+      "buy_bias_override": 0.0,
+      "strong_bias_override": -4.0,
+      "rebalance_bias_override": 8.0,
+      "primary": {
+        "code": "050025",
+        "thscode": "050025.OF",
+        "name": "博时标普500ETF联接A",
+        "company": "博时基金",
+        "min_buy": 100,
+        "min_add": 100,
+        "risk_level": 4,
+        "has_pe5y": false,
+        "redeem_settle_days": 4,
+        "redeem_tiers": [
+          {"min_days": 0, "max_days": 7, "rate": 0.015},
+          {"min_days": 7, "max_days": 365, "rate": 0.005},
+          {"min_days": 365, "max_days": null, "rate": 0.0}
+        ]
+      },
+      "backups": [
+        {
+          "code": "519981",
+          "thscode": "519981.OF",
+          "name": "长信美国标普100等权重指数(QDII)",
+          "company": "长信基金",
+          "min_buy": 1,
+          "min_add": 1,
+          "risk_level": 5,
+          "has_pe5y": false
+        },
+        {
+          "code": "096001",
+          "thscode": "096001.OF",
+          "name": "大成标普500等权重指数(QDII)A人民币",
+          "company": "大成基金",
+          "min_buy": 10,
+          "min_add": 10,
+          "risk_level": 3,
+          "has_pe5y": false
+        },
+        {
+          "code": "017641",
+          "thscode": "017641.OF",
+          "name": "摩根标普500指数(QDII)人民币A",
+          "company": "摩根基金",
+          "min_buy": 10,
+          "min_add": 10,
+          "risk_level": 3,
+          "has_pe5y": false
+        }
+      ]
+    },
+    {
+      "track_id": "gold",
+      "track_name": "黄金",
+      "asset_class": "gold",
+      "index_thscode": null,
+      "primary": {
+        "code": "002610",
+        "thscode": "002610.OF",
+        "name": "博时黄金ETF联接A",
+        "company": "博时基金",
+        "min_buy": 100,
+        "min_add": 100,
+        "risk_level": 3,
+        "has_pe5y": false,
+        "redeem_settle_days": 2,
+        "redeem_tiers": [
+          {"min_days": 0, "max_days": 7, "rate": 0.015},
+          {"min_days": 7, "max_days": 365, "rate": 0.001},
+          {"min_days": 365, "max_days": 730, "rate": 0.0005},
+          {"min_days": 730, "max_days": null, "rate": 0.0}
+        ]
+      },
+      "backups": [
+        {
+          "code": "000307",
+          "thscode": "000307.OF",
+          "name": "易方达黄金ETF联接A",
+          "company": "易方达基金",
+          "min_buy": 10,
+          "min_add": 10,
+          "risk_level": 3,
+          "has_pe5y": false
+        },
+        {
+          "code": "000216",
+          "thscode": "000216.OF",
+          "name": "华安黄金ETF联接A",
+          "company": "华安基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 5,
+          "has_pe5y": false
+        }
+      ]
+    },
+    {
+      "track_id": "bond",
+      "track_name": "利率债",
+      "asset_class": "bond",
+      "index_thscode": null,
+      "primary": {
+        "code": "003376",
+        "thscode": "003376.OF",
+        "name": "广发中债7-10年国开债指数A",
+        "company": "广发基金",
+        "min_buy": 100,
+        "min_add": 100,
+        "risk_level": 2,
+        "has_pe5y": false,
+        "redeem_settle_days": 2,
+        "redeem_tiers": [
+          {"min_days": 0, "max_days": 7, "rate": 0.015},
+          {"min_days": 7, "max_days": 30, "rate": 0.005},
+          {"min_days": 30, "max_days": 365, "rate": 0.001},
+          {"min_days": 365, "max_days": 730, "rate": 0.0005},
+          {"min_days": 730, "max_days": null, "rate": 0.0}
+        ]
+      },
+      "backups": [
+        {
+          "code": "007097",
+          "thscode": "007097.OF",
+          "name": "汇添富中债1-3年国开债A",
+          "company": "汇添富基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 2,
+          "has_pe5y": false
+        },
+        {
+          "code": "004042",
+          "thscode": "004042.OF",
+          "name": "华夏鼎茂债券A",
+          "company": "华夏基金",
+          "min_buy": 10,
+          "min_add": 10,
+          "risk_level": 2,
+          "has_pe5y": false
+        }
+      ]
+    },
+    {
+      "track_id": "short_bond",
+      "track_name": "超短债",
+      "asset_class": "short_bond",
+      "index_thscode": null,
+      "primary": {
+        "code": "070009",
+        "thscode": "070009.OF",
+        "name": "嘉实超短债债券C",
+        "company": "嘉实基金",
+        "min_buy": 100,
+        "min_add": 100,
+        "risk_level": 2,
+        "has_pe5y": false,
+        "redeem_settle_days": 1,
+        "redeem_tiers": [
+          {"min_days": 0, "max_days": 7, "rate": 0.015},
+          {"min_days": 7, "max_days": null, "rate": 0.0}
+        ]
+      },
+      "backups": [
+        {
+          "code": "006662",
+          "thscode": "006662.OF",
+          "name": "易方达安悦超短债A",
+          "company": "易方达基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 2,
+          "has_pe5y": false
+        },
+        {
+          "code": "005992",
+          "thscode": "005992.OF",
+          "name": "光大超短债A",
+          "company": "光大保德信基金",
+          "min_buy": 100,
+          "min_add": 100,
+          "risk_level": 1,
+          "has_pe5y": false
+        }
+      ]
+    }
+  ]
+}

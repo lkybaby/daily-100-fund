@@ -1,0 +1,21 @@
+{
+  "live_enabled": false,
+  "subaccount_name": "两点半百元实盘",
+  "payment_method": "WALLET",
+  "min_wallet_balance": 300.0,
+  "abort_on_any_error": true,
+  "notifier": {
+    "provider": "none",
+    "provider_options": "wechat_mp | serverchan | pushplus | wecom | none",
+    "token": "",
+    "app_id": "",
+    "app_secret": "",
+    "open_id": "",
+    "template_id": ""
+  },
+  "writer_handoff": {
+    "enabled": false,
+    "conversation_id": ""
+  },
+  "dashboard_port": 8230
+}

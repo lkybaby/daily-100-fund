@@ -1,0 +1,33 @@
+# Zero-server daily dry-run valuation brief (read-only, never places real orders).
+# Fork or "Use this template", set repository variable ENABLE_DAILY_BRIEF=true,
+# and optionally add secrets NOTIFIER_PROVIDER (serverchan/pushplus/wecom/feishu) + NOTIFIER_TOKEN.
+name: Daily Valuation Brief (Dry-Run)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 14:15 Asia/Shanghai (UTC+8), Monday to Friday
+    - cron: "15 6 * * 1-5"
+
+permissions:
+  contents: read
+
+jobs:
+  daily-brief:
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_DAILY_BRIEF == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run zero-key dry-run valuation brief
+        env:
+          FUYAO_API_KEY: ${{ secrets.FUYAO_API_KEY }}
+          NOTIFIER_PROVIDER: ${{ secrets.NOTIFIER_PROVIDER }}
+          NOTIFIER_TOKEN: ${{ secrets.NOTIFIER_TOKEN }}
+        run: python3 workflows/cloud_brief.py

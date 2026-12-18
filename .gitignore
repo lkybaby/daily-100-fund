@@ -1,0 +1,12 @@
+# Private runtime & credentials
+config/local.json
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/dashboard.json
+data/daily_reports/
+logs/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/

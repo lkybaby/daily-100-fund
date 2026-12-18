@@ -1,0 +1,9 @@
+# Linux cron template (replace /path/to/fund-230-agent with actual path)
+# 13:55 Pre-market health check (Mon-Fri)
+55 13 * * 1-5 cd /path/to/fund-230-agent && python3 workflows/cli.py precheck >> logs/precheck.log 2>&1
+
+# 14:15 Strategy decision & live order execution (Mon-Fri)
+15 14 * * 1-5 cd /path/to/fund-230-agent && python3 workflows/cli.py run --notify-writer >> logs/trade.log 2>&1
+
+# 09:00 T+1 holdings & benchmark reconciliation (Mon-Fri)
+0 9 * * 1-5 cd /path/to/fund-230-agent && python3 workflows/cli.py reconcile >> logs/reconcile.log 2>&1

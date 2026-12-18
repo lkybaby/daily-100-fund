@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>daily-100-fund · 两点半百元实盘公开看板</title>
+  <link rel="stylesheet" href="styles.css?v=18" />
+</head>
+<body class="preset-wide">
+  <!-- 顶部工作台控制条（?shot= 纯净截图模式下自动完全隐藏） -->
+  <header class="studio-bar" id="studioBar">
+    <div class="studio-inner">
+      <div class="studio-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-titles">
+          <span class="brand-name">两点半不看盘</span>
+          <span class="brand-sub">14:30 百元实盘看板</span>
+        </div>
+        <span class="mode-badge" id="modeBadge">--</span>
+      </div>
+
+      <div class="studio-controls">
+        <div class="view-toggle-group" role="group" aria-label="视图模式切换">
+          <button type="button" class="studio-btn is-active" data-view-mode="workbench">完整工作台</button>
+          <button type="button" class="studio-btn" data-view-mode="public">公开出图视图</button>
+        </div>
+
+        <div class="preset-group" role="group" aria-label="画幅切换">
+          <button type="button" class="studio-btn is-active" data-preset="wide">宽屏 1160px</button>
+          <button type="button" class="studio-btn" data-preset="wechat">公众号 680px</button>
+          <button type="button" class="studio-btn" data-preset="xhs">小红书 460px</button>
+        </div>
+
+        <div class="focus-group">
+          <label class="focus-label" for="focusSelect">单卡聚焦</label>
+          <select id="focusSelect" class="studio-select">
+            <option value="all">全部视图</option>
+            <option value="card-daily-poster">发车战报 #card-daily-poster</option>
+            <option value="card-discipline">攻防与纪律 #card-discipline</option>
+            <option value="card-radar">估值水温 #card-radar</option>
+            <option value="card-holdings">实盘持仓明细 #card-holdings</option>
+            <option value="card-calendar">盈亏发车日历 #card-calendar</option>
+            <option value="card-returns">实盘收益 #card-returns</option>
+            <option value="card-perf">近3年回测 #card-perf</option>
+            <option value="card-ledger">交易流水 #card-ledger</option>
+          </select>
+          <button type="button" class="studio-btn studio-btn-ghost" id="btnPureShot" title="打开无工具栏纯净单卡页面">纯净截图</button>
+          <a class="studio-btn studio-btn-cta" href="https://github.com/cp3hxc/daily-100-fund" target="_blank" rel="noopener noreferrer" title="开源免费，一键 Fork 或换自己的基金池">⭐ GitHub 源码 · 抄作业</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 交互式单卡聚焦悬浮条（?shot= 模式下彻底隐藏） -->
+  <div class="shot-exit-bar" id="shotExitBar" hidden>
+    <span id="shotExitLabel">单卡聚焦预览</span>
+    <div class="shot-exit-actions">
+      <button type="button" class="studio-btn studio-btn-sm" id="btnOpenPureFromBar">打开纯净页 (?shot=)</button>
+      <button type="button" class="studio-btn studio-btn-sm is-active" id="btnExitFocus">退出聚焦</button>
+    </div>
+  </div>
+
+  <!-- 14:15 风控与数据体检条（仅完整工作台可见，公开出图与 ?shot= 自动隐藏） -->
+  <section class="risk-strip-wrap" id="riskHealthStrip" hidden></section>
+
+  <!-- 主内容 Bento 网格 -->
+  <main class="canvas" id="dashboardCanvas">
+    <!-- Row 1 Left (7 cols): 一图流发车战报海报卡 -->
+    <section class="card span-7 card-poster" id="card-daily-poster">
+      <div class="poster-top-rule" aria-hidden="true"></div>
+      <button type="button" class="card-shot-btn" data-shot-target="card-daily-poster">单卡截图</button>
+      <div id="dailyPosterContent"></div>
+    </section>
+
+    <!-- Row 1 Right (5 cols): 攻防仓位 & 策略纪律卡（含累计交易日） -->
+    <section class="card span-5 card-discipline" id="card-discipline">
+      <button type="button" class="card-shot-btn" data-shot-target="card-discipline">单卡截图</button>
+      <div id="disciplineContent"></div>
+    </section>
+
+    <!-- Row 2 Full (12 cols): 9 大资产估值水位表（核心日更 IP 图） -->
+    <section class="card span-12 card-radar" id="card-radar">
+      <button type="button" class="card-shot-btn" data-shot-target="card-radar">单卡截图</button>
+      <div id="radarContent"></div>
+    </section>
+
+    <!-- Row 2.5 Full (12 cols): 当前实盘持仓明细（公开视图与单卡截图自动脱敏，不含基金公司名与6位代码） -->
+    <section class="card span-12 card-holdings" id="card-holdings">
+      <button type="button" class="card-shot-btn" data-shot-target="card-holdings">单卡截图</button>
+      <div id="holdingsContent"></div>
+    </section>
+
+    <!-- Row 3 Left (6 cols): 实盘月度「盈亏 + 发车」双维度日历 -->
+    <section class="card span-6 card-calendar" id="card-calendar">
+      <button type="button" class="card-shot-btn" data-shot-target="card-calendar">单卡截图</button>
+      <div id="calendarContent"></div>
+    </section>
+
+    <!-- Row 3 Right (6 cols): 实盘收益率对比 & 赛道贡献 -->
+    <section class="card span-6 card-returns" id="card-returns">
+      <button type="button" class="card-shot-btn" data-shot-target="card-returns">单卡截图</button>
+      <div id="returnsContent"></div>
+    </section>
+
+    <!-- Row 4 Full (12 cols): 近 3 年历史回测 vs 双基准（主屏常驻展示） -->
+    <section class="card span-12 card-perf" id="card-perf">
+      <button type="button" class="card-shot-btn" data-shot-target="card-perf">单卡截图</button>
+      <div id="perfContent"></div>
+    </section>
+
+    <!-- Row 5 Full (12 cols): 底部个人对账区（公开出图视图自动隐藏） -->
+    <section class="span-12 private-drawer" id="privateDrawer">
+      <div class="drawer-bar">
+        <div class="drawer-tabs" role="tablist">
+          <button type="button" class="drawer-tab is-active" data-drawer-tab="ledger">实盘委托流水（含代码）</button>
+        </div>
+        <span class="drawer-note">个人对账专用 · 切换「公开出图视图」或单卡截图时自动隔离</span>
+      </div>
+
+      <div class="drawer-body">
+        <section class="card card-ledger drawer-card is-active" id="card-ledger">
+          <button type="button" class="card-shot-btn" data-shot-target="card-ledger">单卡截图</button>
+          <div id="ledgerContent"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer" id="pageFooter">
+    <span>两点半不看盘 · 14:30 自动记账与策略看板</span>
+    <span>个人小额实盘记录，不构成投资建议，市场有风险</span>
+  </footer>
+
+  <script src="app.js?v=19"></script>
+</body>
+</html>
